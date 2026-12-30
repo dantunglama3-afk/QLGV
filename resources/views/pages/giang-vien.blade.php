@@ -28,18 +28,16 @@
                 <tbody>
                     @forelse ($giangViens as $giangVien)
                         <tr>
-                            <td class="fw-semibold">{{ $giangVien['ma_gv'] }}</td>
-                            <td>{{ $giangVien['ho_ten'] }}</td>
-                            <td>{{ $giangVien['email'] }}</td>
-                            <td>{{ $giangVien['so_dien_thoai'] }}</td>
-                            <td>{{ $giangVien['don_vi'] }}</td>
-                            <td>{{ $giangVien['bang_cap'] }}</td>
+                            <td class="fw-semibold">{{ $giangVien->ma_gv }}</td>
+                            <td>{{ $giangVien->ho_ten }}</td>
+                            <td>{{ $giangVien->email }}</td>
+                            <td>{{ $giangVien->so_dien_thoai }}</td>
+                            <td>{{ $giangVien->donVi->ten_don_vi }}</td>
+                            <td>{{ $giangVien->bangCap?->ten_bang_cap ?? 'Chưa cập nhật' }}</td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="text-center text-secondary py-4">
-                                Chưa có giảng viên nào.
-                            </td>
+                            <td colspan="6" class="text-center text-secondary py-4">Chưa có giảng viên nào.</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -47,4 +45,3 @@
         </div>
     </div>
 @endsection
-
